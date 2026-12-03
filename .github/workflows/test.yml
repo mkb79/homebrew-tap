@@ -24,9 +24,16 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # Homebrew is preinstalled on both. macos-14 is Apple Silicon, so the
-        # arm64 and the x86_64 archives each get exercised.
-        os: [macos-14, ubuntu-latest]
+        # Homebrew is preinstalled on both. macos-latest is Apple Silicon, so
+        # the arm64 and the x86_64 archives each get exercised.
+        #
+        # Both labels are `-latest`: GitHub retires a pinned image at some
+        # point, and its job then gets no runner. `macos-14` was retired on
+        # 2026-11-02; from then on its job was cancelled at once.
+        #
+        # The job name is the label, and the ruleset of `main` requires both
+        # jobs by that name. A new label here needs the same change there.
+        os: [macos-latest, ubuntu-latest]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
