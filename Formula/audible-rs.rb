@@ -12,12 +12,12 @@ class AudibleRs < Formula
   # SQLite for no gain.
   on_macos do
     on_arm do
-      url "https://github.com/mkb79/audible-rs/releases/download/v0.1.0-alpha.12/audible-0.1.0-alpha.12-aarch64-apple-darwin.tar.gz"
-      sha256 "3d1c25a2312abd888f1a2a8ff99684a3602d8bd19eb36d769a27fa0ac66c8089"
+      url "https://github.com/mkb79/audible-rs/releases/download/v0.1.0-alpha.13/audible-0.1.0-alpha.13-aarch64-apple-darwin.tar.gz"
+      sha256 "ee6ab08cf28fa5384c86d73c6ece0fb7ec08353881151028f2092f9645cc87bf"
     end
     on_intel do
-      url "https://github.com/mkb79/audible-rs/releases/download/v0.1.0-alpha.12/audible-0.1.0-alpha.12-x86_64-apple-darwin.tar.gz"
-      sha256 "fe91e07d4a270a8e3bc765bc715834f92b7d40cf4386d85aed8feed58603f78c"
+      url "https://github.com/mkb79/audible-rs/releases/download/v0.1.0-alpha.13/audible-0.1.0-alpha.13-x86_64-apple-darwin.tar.gz"
+      sha256 "72b264b10513e9fb0373693e4fce82baf18bb2d0e91ad65a36bbcfc0216d68e0"
     end
   end
 
@@ -25,12 +25,12 @@ class AudibleRs < Formula
   # depend on the host's glibc.
   on_linux do
     on_arm do
-      url "https://github.com/mkb79/audible-rs/releases/download/v0.1.0-alpha.12/audible-0.1.0-alpha.12-aarch64-unknown-linux-musl.tar.gz"
-      sha256 "cdf2215f63c99c0b566ff0a2e8774ae519ee0570808e40763a9214971bfb5087"
+      url "https://github.com/mkb79/audible-rs/releases/download/v0.1.0-alpha.13/audible-0.1.0-alpha.13-aarch64-unknown-linux-musl.tar.gz"
+      sha256 "1389c0bbe1f3ea305c22ca11fd1509f6f782c1e4420916609a8ccac85d4c32d8"
     end
     on_intel do
-      url "https://github.com/mkb79/audible-rs/releases/download/v0.1.0-alpha.12/audible-0.1.0-alpha.12-x86_64-unknown-linux-musl.tar.gz"
-      sha256 "808fa621baa0e4c04d0569a634696be829077eea5cb8d3d9fe51415f6548fa69"
+      url "https://github.com/mkb79/audible-rs/releases/download/v0.1.0-alpha.13/audible-0.1.0-alpha.13-x86_64-unknown-linux-musl.tar.gz"
+      sha256 "74c33fc81420119454581780bd37e66b0f9c88e3084355416cdd8c0eb174be3a"
     end
   end
 
@@ -45,7 +45,7 @@ class AudibleRs < Formula
 
   test do
     # Exact, not a substring: a release binary reports a bare version. One
-    # built from source appends its commit (`0.1.0-alpha.12+g1a2b3c4`), which
+    # built from source appends its commit (`0.1.0-alpha.13+g1a2b3c4`), which
     # would mean the release pipeline shipped the wrong thing.
     assert_equal "audible #{version}", shell_output("#{bin}/audible --version").strip
 
